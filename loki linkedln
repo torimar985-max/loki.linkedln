@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loki Laufeyson – LinkedIn Profile (Mythic Edition)</title>
+  <style>
+    :root {
+      --accent: #a179ff;
+      --accent-light: #c8a8ff;
+      --bg: #0b0a0f;
+      --bg-light: #191324;
+      --border: #2f2344;
+      --text: #eae6f8;
+      --muted: #b8b3c7;
+      --transition: 0.3s ease;
+    }
+
+    * { box-sizing: border-box; margin:0; padding:0; }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ===== HEADER / BUSINESS CARD ===== */
+    header {
+      display: flex;
+      align-items: center;
+      max-width: 950px;
+      margin: 2rem auto 1rem;
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      box-shadow: 0 4px 15px rgba(161, 121, 255, 0.3);
+    }
+
+    .profile-pic {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      object-fit: cover;
+      box-shadow: 0 0 20px rgba(161, 121, 255, 0.4);
+      margin-right: 2rem;
+    }
+
+    .header-info {
+      flex: 1;
+    }
+
+    .header-info h1 {
+      font-size: 2.3rem;
+      color: var(--accent-light);
+      margin-bottom: 0.3rem;
+    }
+
+    .header-info h2 {
+      font-size: 1.2rem;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+      font-weight: 500;
+    }
+
+    .header-info p {
+      color: var(--muted);
+      font-style: italic;
+      font-size: 1rem;
+    }
+
+    /* ===== CONTACT BAR ===== */
+    .contact-bar {
+      background: #130e1c;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding: 0.8rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      max-width: 950px;
+      margin: 0 auto 1.5rem;
+      border-radius: 12px;
+    }
+
+    .contact-bar a {
+      color: var(--accent-light);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color var(--transition);
+    }
+
+    .contact-bar a:hover { color: #fff; }
+
+    /* ===== NAV ===== */
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #10091a;
+      padding: 1rem;
+      gap: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: color var(--transition), transform var(--transition);
+    }
+
+    nav button:hover {
+      color: var(--accent-light);
+      transform: translateY(-2px);
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    main {
+      max-width: 950px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .section { display: none; animation: fadeIn 0.6s ease; }
+    .active { display: block; }
+
+    .card {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.4);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 5px 18px rgba(161,121,255,0.3);
+    }
+
+    .title {
+      color: var(--accent-light);
+      font-weight: 600;
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 0.6rem;
+    }
+
+    ul { list-style: disc; margin-left: 1.5rem; }
+    li { margin: 0.4rem 0; }
+
+    footer {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+      background: #100b17;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-light); }
+
+    /* ===== HIRE ME BUTTON ===== */
+    .hire-me-btn {
+      display: block;
+      width: 200px;
+      margin: 2rem auto;
+      padding: 0.8rem 1.5rem;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(161,121,255,0.4);
+    }
+
+    .hire-me-btn:hover {
+      background: var(--accent-light);
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(200,168,255,0.6);
+    }
+
+    /* ===== MODAL ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left:0; top:0;
+      width:100%; height:100%;
+      background: rgba(11,10,15,0.9);
+      justify-content:center; align-items:center;
+    }
+
+    .modal-content {
+      background: var(--bg-light);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 2rem;
+      max-width: 500px;
+      text-align: center;
+      box-shadow: 0 0 30px rgba(161,121,255,0.5);
+      animation: fadeIn 0.4s ease;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--accent-light);
+      font-size: 1.5rem;
+      float: right;
+      cursor: pointer;
+    }
+
+    .close-btn:hover { color: #fff; }
+
+    @keyframes fadeIn {
+      from { opacity:0; transform: translateY(10px); }
+      to { opacity:1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER / BUSINESS CARD ===== -->
+  <header>
+    <img 
+      src="https://i.postimg.cc/64hYhSgM/Loki-Business-Card.png" 
+      alt="Loki Laufeyson" 
+      class="profile-pic" 
+    />
+    <div class="header-info">
+      <h1>Loki Laufeyson</h1>
+      <h2>Chief Disruptor • Storyteller • Innovator</h2>
+      <p>Senior Consultant of Creative Strategy & Crisis Management, Nine Realms Strategy</p>
+    </div>
+  </header>
+
+  <!-- ===== CONTACT BAR ===== -->
+  <div class="contact-bar">
+    <a href="#">🔗 Nine Realms Strategy</a>
+    <a href="#">📧 loki@nine-realms.io</a>
+    <a href="#">🌐 Asgard, Nine Realms</a>
+    <a href="#">🕊️ @TheRealTrickster</a>
+  </div>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav>
+    <button onclick="showSection('profile')">Profile</button>
+    <button onclick="showSection('sources')">Sources</button>
+  </nav>
+
+  <main>
+    <!-- ===== PROFILE SECTION ===== -->
+    <section id="profile" class="section active">
+      <div class="card">
+        <div class="title">Basic Information</div>
+        <ul>
+          <li><strong>Name:</strong> Loki Laufeyson</li>
+          <li><strong>Age:</strong> Ageless (depends who’s asking)</li>
+          <li><strong>Special Power:</strong> Shape-shifting, illusion-crafting, persuasion</li>
+          <li><strong>Location:</strong> Born in Jötunheim • Based in Asgard / Midgard (remote)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="title">Current Position / Title</div>
+        <p><strong>Current Role:</strong> Senior Consultant of Creative Strategy & Crisis Management, Nine Realms Strategy.</p>
+        <p><strong>Applying For:</strong> Director of Innovation and Risk Management at Valhalla Enterprises.</p>
+      </div>
+
+      <div class="card">
+        <div class="title">Skills & Powers</div>
+        <ul>
+          <li>Advanced Shape-Shifting & Disguise</li>
+          <li>Strategic Persuasion & Negotiation</li>
+          <li>Rapid Problem Solving Under Divine Pressure</li>
+          <li>Illusion & Diversion Design</li>
+          <li>Mythic Brand Reinvention</li>
+          <li>Risk & Chaos Management</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="title">Likes</div>
+        <ul>
+          <li>Clever loopholes</li>
+          <li>Dramatic timing</li>
+          <li>Creative problem-solving</li>
+          <li>Turning enemies into allies</li>
+          <li>Outsmarting the odds</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="title">Dislikes</div>
+        <ul>
+          <li>Predictable people</li>
+          <li>Being blamed before the evidence appears</li>
+          <li>Broken promises</li>
+          <li>Unimaginative leaders</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="title">Experience</div>
+        <ul>
+          <li><strong>The Building of the Wall (Prose Edda):</strong> Outwitted a giant builder demanding Freyja, the Sun, and the Moon.</li>
+          <li><strong>The Necklace of the Brísings (Sörla þáttr):</strong> Retrieved Freyja’s stolen necklace using stealth, shape-shifting, and clever negotiation.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="title">Education / Training</div>
+        <p>Self-taught through observation and consequence. Mentored indirectly by Odin in strategy and rhetoric. Graduate of “The School of Chaos,” specializing in adaptive thinking and reality manipulation across nine realms.</p>
+      </div>
+
+      <div class="card">
+        <div class="title">Endorsements</div>
+        <ul>
+          <li><em>Thor Odinson:</em> “He causes the problem, but somehow also solves it.”</li>
+          <li><em>Odin Allfather:</em> “Unpredictable, but brilliant when it counts.”</li>
+          <li><em>Heimdall:</em> “He once turned into a seal. I don’t even know why.”</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="title">Closing Remark — Why Hire Me?</div>
+        <p>
+          I’m applying to Valhalla Enterprises because every empire — divine or corporate — needs someone who can think around corners.  
+          I’ve transformed chaos into opportunity more times than the Norns can count.  
+          My mythic résumé demonstrates adaptability, quick decision-making, and the ability to negotiate peace in the middle of pandemonium.  
+          Hire me, and I’ll make your toughest challenges disappear (sometimes literally).
+        </p>
+      </div>
+
+      <button class="hire-me-btn" onclick="openModal()">💼 Hire Me</button>
+    </section>
+
+    <!-- ===== SOURCES SECTION ===== -->
+    <section id="sources" class="section">
+      <div class="card">
+        <div class="title">Mythic References & Sources</div>
+        <ul>
+          <li>
+            <strong>“The Building of the Wall”</strong> — <em>Gylfaginning</em>, 
+            <a href="https://www.sacred-texts.com/neu/pre/pre04.htm" target="_blank">Prose Edda Online</a>
+          </li>
+          <li>
+            <strong>“The Necklace of the Brísings”</strong> — <em>Sörla þáttr</em>, 
+            <a href="https://thenorsegods.com/the-necklace-of-the-brisings/" target="_blank">Summary of Brísingsamen Story</a>
+          </li>
+          <li>
+            Crossley-Holland, Kevin. <em><a href="https://www.penguinrandomhouse.com/books/176953/the-norse-myths-by-kevin-crossley-holland/" target="_blank">The Norse Myths</a></em>. Penguin Books, 1980.
+          </li>
+          <li>
+            Lindow, John. <em><a href="https://global.oup.com/academic/product/norse-mythology-9780195153829" target="_blank">Norse Mythology: A Guide to Gods, Heroes, Rituals, and Beliefs</a></em>. Oxford UP, 2002.
+          </li>
+          <li>
+            <!-- Your Source #1 -->
+            <strong>[Your Source #1]</strong> — <em><a href="#" target="_blank">Link Here</a></em>
+          </li>
+          <li>
+            <!-- Your Source #2 -->
+            <strong>[Your Source #2]</strong> — <em><a href="#" target="_blank">Link Here</a></em>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>© 2025 Mythic LinkedIn Project | Created by [Your Name]</footer>
+
+  <!-- ===== HIRE ME MODAL ===== -->
+  <div id="hireModal" class="modal">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal()">&times;</button>
+      <h2>💼 Loki Laufeyson at Your Service</h2>
+      <p>
+        “Ah, so you’re considering hiring me? Smart move. I can turn your problems into opportunities faster than you can say ‘Ragnarök.’  
+        Let’s make your company legendary — with just a little bit of mischief.”
+      </p>
+      <p style="margin-top:1rem; color: var(--accent-light);">
+        📧 Contact me at: <strong>loki@nine-realms.io</strong>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+    function openModal() { document.getElementById("hireModal").style.display="flex"; }
+    function closeModal() { document.getElementById("hireModal").style.display="none"; }
+    window.onclick = function(event) { const modal=document.getElementById("hireModal"); if(event.target===modal) modal.style.display="none"; }
+  </script>
+
+</body>
+</html>
+
+
